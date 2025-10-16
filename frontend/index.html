@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MyApp - Demo</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<h1>MyApp — Demo</h1>
+<p>Hosted on S3 + CloudFront</p>
+</header>
+
+
+<main>
+<section id="app">
+<h2>Backend response</h2>
+<pre id="response">Loading...</pre>
+<button id="call">Call backend</button>
+</section>
+</main>
+
+
+<footer>
+<p>&copy; MyApp Demo</p>
+</footer>
+
+
+<script>
+document.getElementById('call').addEventListener('click', async () => {
+const resEl = document.getElementById('response');
+resEl.textContent = 'Calling...';
+try {
+// CHANGE this to your ALB DNS or domain
+const backendUrl = 'https://YOUR_BACKEND_DOMAIN_OR_ALB/hello';
+const r = await fetch(backendUrl);
+const text = await r.text();
+resEl.textContent = text;
+} catch (e) {
+resEl.textContent = 'Error: ' + e.message;
+}
+});
+</script>
+</body>
