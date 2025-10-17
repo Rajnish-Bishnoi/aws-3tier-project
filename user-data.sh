@@ -32,9 +32,9 @@ User=ec2-user
 WorkingDirectory=/home/ec2-user/myapp
 ExecStart=/usr/bin/node /home/ec2-user/myapp/app.js
 Restart=always
-Environment=DB_HOST=YOUR_RDS_ENDPOINT
+Environment=DB_HOST=myapp-db.c9aykwcm6x0i.ap-south-1.rds.amazonaws.com
 Environment=DB_USER=admin
-Environment=DB_PASS=YOUR_PASSWORD
+Environment=DB_PASS=admin123
 Environment=DB_NAME=myappdb
 
 
